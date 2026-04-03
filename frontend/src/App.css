@@ -439,6 +439,68 @@ body {
   cursor: not-allowed;
 }
 
+/* ── Voice drag & drop ── */
+.voice-input-wrapper {
+  width: 100%;
+}
+
+.voice-file-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.voice-drop-zone {
+  width: 100%;
+  min-height: 140px;
+  border: 2px dashed var(--input-border);
+  border-radius: 14px;
+  background: var(--input-bg);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.voice-drop-zone-active {
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  background: var(--toggle-hover);
+}
+
+.voice-drop-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 140px;
+  padding: 20px 16px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.voice-drop-icon {
+  display: flex;
+  color: var(--accent);
+}
+
+.voice-drop-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.voice-drop-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.voice-drop-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
 /* ── Analyze button ── */
 .analyze-btn {
   display: flex;
@@ -580,6 +642,9 @@ body {
 ────────────────────────────────────────────── */
 .results {
   margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.45s ease, transform 0.45s ease;
@@ -729,10 +794,9 @@ body {
   color: var(--text-secondary);
 }
 
-/* ── Full-width cards ── */
+/* ── Full-width cards (inside grid layouts) ── */
 .keywords-card,
-.psychology-card,
-.explanation-card {
+.psychology-card {
   grid-column: 1 / -1;
 }
 
@@ -810,8 +874,7 @@ body {
   }
 
   .keywords-card,
-  .psychology-card,
-  .explanation-card {
+  .psychology-card {
     grid-column: 1;
   }
 
@@ -827,4 +890,72 @@ body {
   .logo-title {
     font-size: 1.35rem;
   }
+}
+
+/* ── Voice UI (appended — do not remove .results-grid / .explanation rules above) ── */
+.voice-input-wrapper {
+  align-items: stretch;
+}
+
+.voice-drop-card {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: 14px;
+  padding: 10px 12px 10px 44px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.3s;
+}
+
+.voice-input-wrapper:focus-within .voice-drop-card {
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.voice-drop-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 132px;
+  padding: 18px 16px;
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+}
+
+.voice-drop-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voice-drop-zone.dragging {
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  background: var(--toggle-hover);
+}
+
+.voice-browse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 10px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--tab-active-border);
+  background: var(--tab-active-bg);
+  color: var(--accent);
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.voice-browse-btn:hover {
+  background: var(--toggle-hover);
+  transform: translateY(-1px);
 }
